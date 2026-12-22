@@ -1,3 +1,45 @@
+# 
+# notes explain concurrency, race conditions, and how to safely manage shared resources using locks in software systems.
+
+# 1. The Core Problem: Race Conditions
+
+# • Overbooking Example: When Alice and Bob try to book the last available seat at the exact same time, both check the database simultaneously and see 1 seat available. Both proceed to book it, leaving available_seats = -1.
+# • Lost Update Example: Two threads read votes = 10 at the same time. Both add 1 and write 11 back to the shared counter, resulting in a lost vote (11 instead of 12).
+# • Key Takeaway: A successful request response does not guarantee that the underlying data remained accurate.
+
+# 2. Execution Models
+
+# • Sequential: Tasks run one after another (Task A finishes before Task B starts).
+# • Concurrency: Dealing with multiple tasks at once by interleaving their execution (e.g., using Python's threading module so tasks take turns during wait times).
+# • Parallelism: Executing multiple tasks at the exact same time across separate CPU cores.
+
+# 3. Fixing Race Conditions with Locks
+
+# • Critical Section: The specific block of code that reads, modifies, and writes shared data.
+# • Mutual Exclusion (threading.Lock): Wrapping the critical section in a lock ensures only one thread can access the shared resource at a time. Thread B must wait until Thread A finishes updating the value and releases the lock, ensuring the final vote count accurately reaches 12.
+
+# 4. Scaling & Distributed Systems
+
+# • Matching Scope: The scope of your synchronization must match the scope of the shared resource.
+# • Distributed Pitfall: Using local, in-memory locks (Lock A on Server A, Lock B on Server B) will fail if multiple servers behind a load balancer are modifying the same central database.
+
+# 5. Common Pitfalls of Locking
+
+
+# Problem	Explanation
+# Lock contention	Multiple threads compete for the same lock at once.
+# Deadlock	Participants wait indefinitely for one another to release locks.
+# Starvation	A participant repeatedly fails to get access to a resource.
+# Performance degradation	Excessive locking slows down the system by reducing concurrency.
+# Scalability limitations	A heavily contended lock acts as a bottleneck as traffic grows.
+
+
+
+
+
+
+
+
 # import time
 
 # def task(name):
